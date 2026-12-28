@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#161616">
+<title>MATR1Z::S2DIOS / 808 · CCS.001</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#161616;color:#FAF9F6;font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  .gate{max-width:620px;width:100%;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+  .logo-row{display:flex;align-items:center;gap:12px;justify-content:center}
+  .logo-row strong{font-size:64px;line-height:.95;letter-spacing:-.06em;font-weight:800}
+  .badge{background:#DCE326;color:#161616;font:700 13px ui-monospace,monospace;padding:4px 9px;border-radius:4px;letter-spacing:.1em}
+  .sub{font:700 11px ui-monospace,monospace;letter-spacing:.2em;color:#bdbab2;margin-top:8px}
+  .plats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .plats button{min-height:44px;padding:8px 14px;border-radius:6px;border:1.5px solid #4e4e4c;background:#242422;color:#d6d3cd;font:700 12px ui-monospace,monospace;cursor:pointer}
+  .plats button.active{background:#41499A;border-color:#DCE326;color:#fff}
+  .plats button.active::before{content:'✓ '}
+  .status{font-size:13px;color:#c9c6be;min-height:20px}
+  .cta{display:inline-flex;align-items:center;justify-content:center;min-width:230px;min-height:58px;padding:14px 36px;border-radius:8px;background:linear-gradient(#ff9b4e,#F34C19);color:#FAF9F6;font:800 18px ui-monospace,monospace;letter-spacing:.16em;text-decoration:none;border:1px solid #ffb67b;box-shadow:0 6px #8f3318,0 14px 32px #000b}
+  .cta:hover{filter:brightness(1.08)}
+  .cta:active{transform:translateY(4px);box-shadow:0 2px #8f3318}
+</style>
+</head>
+<body>
+<main class="gate">
+  <div>
+    <div class="logo-row"><strong>808</strong><span class="badge">CCS.001</span></div>
+    <div class="sub">MATR1Z::S2DIOS</div>
+  </div>
+  <div class="plats" id="plats" role="group" aria-label="Elegir dispositivo">
+    <button type="button" data-os="macOS">macOS</button>
+    <button type="button" data-os="Windows">Windows</button>
+    <button type="button" data-os="Linux">Linux</button>
+    <button type="button" data-os="iPad">iPad</button>
+    <button type="button" data-os="iPhone">iPhone</button>
+  </div>
+  <div id="status" class="status"></div>
+  <a id="enter" class="cta" href="play/">ZÁMPATE</a>
+  <svg viewBox="0 0 92 32" width="76" height="26" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ψ(x,t)">
+    <rect x="1" y="1" width="90" height="30" rx="5" fill="#F34C19" fill-opacity="0.14" stroke="#F34C19" stroke-width="1.5"/>
+    <text x="46" y="22" text-anchor="middle" fill="#F34C19" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="18">ψ(x,t)</text>
+  </svg>
+</main>
+<script>
+(function(){
+  const MSG = {
+    macOS:   'macOS · Disponible ahora en tu navegador',
+    Windows: 'Windows · Disponible ahora en tu navegador',
+    Linux:   'Linux · Disponible ahora en tu navegador',
+    iPad:    'iPad · Disponible ahora en tu navegador',
+    iPhone:  'iPhone · Disponible ahora en tu navegador'
+  };
+  function detect(){
+    const ua = navigator.userAgent || '', p = navigator.platform || '';
+    if (/iPhone|iPod/i.test(ua)) return 'iPhone';
+    if (/iPad/i.test(ua) || (p === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iPad';
+    if (/Win/i.test(p) || /Windows/i.test(ua)) return 'Windows';
+    if (/Mac/i.test(p) || /Macintosh|Mac OS X/i.test(ua)) return 'macOS';
+    return 'Linux';
+  }
+  let sel = detect();
+  function render(){
+    document.getElementById('status').textContent = MSG[sel];
+    document.querySelectorAll('#plats button').forEach(b => b.classList.toggle('active', b.dataset.os === sel));
+  }
+  document.querySelectorAll('#plats button').forEach(b => b.onclick = () => { sel = b.dataset.os; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
