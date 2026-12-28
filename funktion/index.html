@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Play Funktion's independent sound machines. Explore percussion, mix local tracks and try experimental bass and modulation instruments.">
+<title>Funktion — Sound machines</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+<header><a class="brand" href="#matr1z"><svg viewBox="0 0 50 44" aria-hidden="true"><path d="M6 27V16m10 22V6m10 25V13m10 25V6m10 21V16" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>Funktion</a>
+<button id="about">About Funktion <span>＋</span></button></header>
+<main>
+<nav aria-label="Instruments"><h2>Instruments</h2></nav>
+<section aria-labelledby="title"><div id="category"></div><h1 id="title"></h1><div id="machine"></div>
+<p id="hint"></p><output id="error"></output></section>
+<aside aria-label="Release"><h2>Edition</h2><strong id="status"></strong><p id="description"></p><div id="actions"></div></aside>
+</main>
+<footer><span>Funktion Machines</span><a href="releases.json">Release manifest ↗</a></footer>
+<dialog aria-labelledby="info"><h2 id="info">About Funktion</h2><p>Marcell Vilarello founded Funktion in 2025. A collection of records and turntables inherited from his grandfather led him from listening to music to designing instruments.</p><p>These machines run in your browser. Your tracks stay on your device. Start with the volume low.</p><form method="dialog"><button>Close</button></form></dialog>
+</html>

@@ -1,0 +1,67 @@
+{
+  "release": "002.1",
+  "products": {
+    "MATR1Z 808": [
+      "released CCS.001",
+      "matr1z/index.html"
+    ],
+    "TECHNIQS + MIXER": [
+      "development funkPSION V08",
+      "techniqs.zip"
+    ],
+    "DOUBLEBASS": [
+      "prototype 01",
+      "studio.zip"
+    ],
+    "SYNTH MODULATORS": [
+      "prototype 01",
+      "studio.zip"
+    ]
+  },
+  "files": {
+    "icon.svg": {
+      "bytes": 230,
+      "sha256": "9ba33f1fc04ba860a1ddd6df620252c71805a3107c6fea8de932dcda8e40adc7"
+    },
+    "index.html": {
+      "bytes": 1742,
+      "sha256": "b4e11b6b69f3f9046350db2a8aff942f26c9a3cb631798b016a3ae096e3fb9ff"
+    },
+    "matr1z/index.html": {
+      "bytes": 593135,
+      "sha256": "4431df828c12af6a6dcb453c807b111b1432459ba82806e74ff58232b39f0da1"
+    },
+    "mixer.webp": {
+      "bytes": 47048,
+      "sha256": "31b00b6e8985c10e1b6fc6b8493893eed4c6a89f9be16bdb7ac7c5bc38ff4876"
+    },
+    "studio.css": {
+      "bytes": 4687,
+      "sha256": "1daa4c437aad14abc3f7b91c9946dfa0e558394917d265ba88e828be2c4934e7"
+    },
+    "studio.js": {
+      "bytes": 5641,
+      "sha256": "bb8979267982dce03c314be50eec9f3e88cabf23708a9880b47e41150a12ab60"
+    },
+    "techniqs/app.js": {
+      "bytes": 50798,
+      "sha256": "006496ff2971758c7e9443e376f340e5779c86af19c0464358d30e1cec4cf819"
+    },
+    "techniqs/index.html": {
+      "bytes": 18570,
+      "sha256": "2f17b289ab8eff5d799a66e342036b74df83b9e988d8eb4aa90a8d683d1bf15c"
+    },
+    "techniqs/styles.css": {
+      "bytes": 32838,
+      "sha256": "0879934d26e33c32c5ec9546126a5ef7ff7e9aefe504c718f75d70249c781ad9"
+    },
+    "techniqs.zip": {
+      "bytes": 24707,
+      "sha256": "18894621ff68c30e00c105d9c2663a39ffd4a05db6fab8321d2fe722504b75d4"
+    },
+    "studio.zip": {
+      "bytes": 189854,
+      "sha256": "5dbc1f2aedb737ff2481c07329312f4dc3d091ac3b111771134bfdf52f7d27c3"
+    }
+  }
+}

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151515" />
+    <meta
+      name="description"
+      content="funkΨON is a browser-based dual-deck DJ instrument with waveform visualization, cue monitoring, tempo sync and independent output routing."
+    />
+    <title>funkPSION V08 — Two Deck Mixing System</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="console" aria-label="Two deck DJ console">
+      <header class="topbar">
+        <div class="wordmark" aria-label="funk psi of x and t on">
+          <span>funk</span><i>ψ(x,t)</i><span>on</span>
+        </div>
+        <p>DUAL DECK WAVE SYSTEM <strong>V.08</strong></p>
+        <button class="utility-button" id="audioPower" type="button">POWER / AUDIO</button>
+      </header>
+
+      <section class="music-library" aria-labelledby="libraryTitle">
+        <div class="library-toolbar">
+          <div>
+            <span class="eyebrow">LOCAL COLLECTION</span>
+            <h2 id="libraryTitle">NYMILKCRATE</h2>
+          </div>
+          <button class="library-action primary" id="openMusicFolder" type="button">OPEN MUSIC FOLDER</button>
+          <button class="library-action" id="newPlaylist" type="button">+ NEW PLAYLIST</button>
+          <div class="session-recorder">
+            <button class="library-record" id="sessionRecord" type="button"><i></i><span>START MIX SESSION</span></button>
+            <small id="sessionRecordStatus">MASTER RECORDER READY</small>
+          </div>
+        </div>
+
+        <div class="library-body">
+          <section class="track-browser" aria-label="Music folder tracks">
+            <div class="library-section-head">
+              <label>
+                <span>NYMILKCRATE <small id="libraryCount">0 / 0 TRACKS</small></span>
+                <input id="trackSearch" type="search" placeholder="SEARCH TRACKS" autocomplete="off" />
+              </label>
+              <small id="libraryStatus" role="status">OPEN A FOLDER AND ALLOW READ ACCESS. SELECT A SONG, THEN CLICK A VINYL; OR DRAG ITS TITLE. ORIGINAL FILES STAY UNCHANGED.</small>
+            </div>
+            <div class="track-list" id="libraryTracks" role="list">
+              <p role="listitem" class="library-empty">No folder selected. Your audio stays on this device.</p>
+            </div>
+          </section>
+
+          <section class="playlist-browser" aria-label="Playlists">
+            <div class="library-section-head playlist-head">
+              <label for="playlistSelect">PLAYLIST</label>
+              <select id="playlistSelect" aria-label="Current playlist"></select>
+              <small id="playlistCount">0 TRACKS</small>
+            </div>
+            <div class="track-list playlist-list" id="playlistTracks" role="list">
+              <p role="listitem" class="library-empty">Create a playlist, then add tracks with +.</p>
+            </div>
+          </section>
+        </div>
+        <input id="musicFolderFallback" type="file" accept="audio/*,.aiff,.aif,.flac,.m4a,.ogg,.opus" multiple webkitdirectory directory hidden />
+      </section>
+
+      <section class="rig">
+        <article class="deck" data-deck="a" aria-label="Deck A">
+          <div class="deck-head">
+            <div>
+              <span class="eyebrow">DECK A</span>
+              <h1>DIRECT DRIVE</h1>
+            </div>
+            <button class="orientation-button" data-role="orientation" type="button" aria-pressed="false">
+              <span>ORIENTATION</span><strong>STANDARD</strong>
+            </button>
+            <div class="sync-cluster">
+              <label><span>BPM</span><input data-role="bpm" type="number" min="40" max="240" step="0.1" placeholder="—" aria-label="Deck A BPM" /></label>
+              <button data-role="sync" type="button" aria-label="Match Deck A tempo to Deck B">SYNC</button>
+            </div>
+            <div class="deck-readout" aria-live="polite">
+              <strong data-role="pitch-readout">+0.00</strong><span>%</span>
+              <small data-role="time-readout">00:00 / 00:00</small>
+            </div>
+          </div>
+
+          <div class="deck-worktop">
+            <div class="speed-cluster" aria-label="Deck A speed">
+              <button class="speed active" data-speed="33" type="button">33</button>
+              <button class="speed" data-speed="45" type="button">45</button>
+              <span>RPM</span>
+            </div>
+
+            <div class="platter-zone">
+              <button class="platter" data-role="platter" type="button" aria-label="Scrub Deck A">
+                <span class="platter-rotor" data-role="rotor">
+                  <span class="platter-dots" aria-hidden="true">
+                    <span class="strobe-row strobe-row-1"></span>
+                    <span class="strobe-row strobe-row-2"></span>
+                    <span class="strobe-row strobe-row-3"></span>
+                    <span class="strobe-row strobe-row-4"></span>
+                  </span>
+                  <span class="record">
+                    <span class="record-rings"></span>
+                    <span class="record-label"><b>funk <i>ψ(x,t)</i> on</b><small>DECK A</small></span>
+                  </span>
+                </span>
+                <span class="spindle"></span>
+              </button>
+              <span class="strobe-illuminator" aria-hidden="true"><i></i></span>
+              <div class="tonearm" aria-hidden="true">
+                <span class="counterweight"></span>
+                <span class="arm"></span>
+                <span class="headshell"></span>
+              </div>
+            </div>
+
+            <div class="pitch-bank">
+              <span>PITCH ADJ.</span>
+              <input data-role="pitch" type="range" min="-8" max="8" step="0.01" value="0" aria-label="Deck A pitch" />
+              <select data-role="pitch-range" aria-label="Pitch range"><option value="8">±8%</option><option value="16">±16%</option><option value="50">±50%</option></select><button data-role="pitch-reset" type="button">RESET</button>
+            </div>
+          </div>
+
+          <div class="track-strip">
+            <button class="start-button" data-role="play" type="button"><span></span>START / STOP</button>
+            <div class="track-info">
+              <div><strong data-role="title">NO RECORD LOADED</strong><span data-role="file-meta">WAV · AIFF · MP3 · FLAC</span></div>
+              <div class="wave-tools"><label>ZOOM <input data-role="zoom" type="range" min="1" max="64" value="1" aria-label="Waveform zoom"></label><button data-role="beat-mark" title="Set beat grid origin at current needle position">SET BEAT</button><label>SEC <input data-role="needle-time" type="number" min="0" step="0.001" value="0" aria-label="Needle position in seconds"></label></div><canvas data-role="waveform" height="64" aria-label="Deck A waveform"></canvas>
+              <input data-role="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Seek Deck A" />
+            </div>
+            <input data-role="file" type="file" accept="audio/*,.aiff,.aif,.flac" hidden />
+            <button class="load-button" data-role="load" type="button">LOAD<br />TRACK A</button>
+          </div>
+        </article>
+
+        <aside class="mixer" aria-label="Two channel rotary mixer">
+          <div class="mixer-head">
+            <span>ROTARY MIXER</span>
+            <strong>2</strong>
+            <small>ANALOGUE LOGIC / DIGITAL AUDIO</small>
+          </div>
+
+          <section class="isolator" aria-label="Master isolator">
+            <div class="section-label"><span>MASTER ISOLATOR</span><small>FULL KILL</small></div>
+            <div class="knob-row">
+              <label><span class="knob-shell large"><input data-master="high" type="range" min="-36" max="12" value="0" step="0.5" /></span><b>HIGH</b></label>
+              <label><span class="knob-shell large"><input data-master="mid" type="range" min="-36" max="12" value="0" step="0.5" /></span><b>MID</b></label>
+              <label><span class="knob-shell large"><input data-master="low" type="range" min="-36" max="12" value="0" step="0.5" /></span><b>LOW</b></label>
+            </div>
+          </section>
+
+          <section class="channels">
+            <div class="channel" data-channel="a">
+              <div class="channel-number">1</div>
+              <label><span class="knob-shell"><input data-control="gain" type="range" min="0" max="1.25" value="0.82" step="0.01" /></span><b>GAIN</b></label>
+              <label><span class="knob-shell small"><input data-control="high" type="range" min="-24" max="12" value="0" step="0.5" /></span><b>HI</b></label>
+              <label><span class="knob-shell small"><input data-control="mid" type="range" min="-24" max="12" value="0" step="0.5" /></span><b>MID</b></label>
+              <label><span class="knob-shell small"><input data-control="low" type="range" min="-24" max="12" value="0" step="0.5" /></span><b>LOW</b></label>
+              <label><span class="knob-shell small filter-knob"><input data-control="filter" type="range" min="-1" max="1" value="0" step="0.01" /></span><b>FILTER</b></label>
+              <button class="cut-button" data-control="mute" type="button" aria-pressed="false">CUT</button>
+              <button class="cue-button" data-control="cue" type="button" aria-pressed="false"><i></i>CUE</button>
+              <div class="channel-meter" data-role="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <label class="volume-control"><span class="knob-shell volume"><input data-control="volume" type="range" min="0" max="1" value="0.8" step="0.01" /></span><b>CH 1</b></label>
+            </div>
+
+            <div class="master-strip">
+              <div class="vu" aria-label="Master output meter">
+                <div class="vu-scale"><span>0</span><span>−6</span><span>−12</span><span>−24</span></div>
+                <div class="vu-bars" id="masterMeter">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <label><span class="knob-shell master-knob"><input id="masterVolume" type="range" min="0" max="1.3" value="0.9" step="0.01" /></span><b>MASTER</b></label>
+              <button class="record-button" id="recordMix" type="button"><i></i><span>RECORD MIX</span></button>
+              <small id="recordStatus">READY</small>
+            </div>
+
+            <div class="channel" data-channel="b">
+              <div class="channel-number">2</div>
+              <label><span class="knob-shell"><input data-control="gain" type="range" min="0" max="1.25" value="0.82" step="0.01" /></span><b>GAIN</b></label>
+              <label><span class="knob-shell small"><input data-control="high" type="range" min="-24" max="12" value="0" step="0.5" /></span><b>HI</b></label>
+              <label><span class="knob-shell small"><input data-control="mid" type="range" min="-24" max="12" value="0" step="0.5" /></span><b>MID</b></label>
+              <label><span class="knob-shell small"><input data-control="low" type="range" min="-24" max="12" value="0" step="0.5" /></span><b>LOW</b></label>
+              <label><span class="knob-shell small filter-knob"><input data-control="filter" type="range" min="-1" max="1" value="0" step="0.01" /></span><b>FILTER</b></label>
+              <button class="cut-button" data-control="mute" type="button" aria-pressed="false">CUT</button>
+              <button class="cue-button" data-control="cue" type="button" aria-pressed="false"><i></i>CUE</button>
+              <div class="channel-meter" data-role="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <label class="volume-control"><span class="knob-shell volume"><input data-control="volume" type="range" min="0" max="1" value="0.8" step="0.01" /></span><b>CH 2</b></label>
+            </div>
+          </section>
+
+          <section class="monitoring" aria-label="Master and headphone output routing">
+            <div class="output-selectors">
+              <button id="selectMasterOutput" type="button"><span>MASTER OUT</span><small id="masterOutputName">SYSTEM DEFAULT</small></button>
+              <button id="selectCueOutput" type="button"><span>HEADPHONES</span><small id="cueOutputName">SELECT DEVICE</small></button>
+            </div>
+            <div class="cue-mix">
+              <label><span><b>CUE</b><b>MASTER</b></span><input id="cueMix" type="range" min="0" max="1" value="0.35" step="0.01" aria-label="Headphone cue to master mix" /></label>
+              <label class="cue-level"><span class="knob-shell small"><input id="cueVolume" type="range" min="0" max="1.25" value="0.8" step="0.01" /></span><b>PHONES</b></label>
+            </div>
+            <small id="outputStatus" role="status">CUE MUTED UNTIL HEADPHONES ARE SELECTED</small>
+          </section>
+
+          <section class="crossfader" aria-label="Crossfader">
+            <span class="xfade-side">1</span>
+            <label>
+              <span><b>CROSSFADER</b><small id="crossfaderPosition">CENTER</small></span>
+              <input id="crossfader" type="range" min="-1" max="1" value="0" step="0.01" aria-label="Crossfader between Deck 1 and Deck 2" />
+            </label>
+            <span class="xfade-side">2</span>
+          </section>
+
+          <div class="mixer-foot">
+            <span>2 CHANNEL</span><b>funk ψ(x,t) on</b><span>ROTARY</span>
+          </div>
+        </aside>
+
+        <article class="deck" data-deck="b" aria-label="Deck B">
+          <div class="deck-head">
+            <div>
+              <span class="eyebrow">DECK B</span>
+              <h1>DIRECT DRIVE</h1>
+            </div>
+            <button class="orientation-button" data-role="orientation" type="button" aria-pressed="false">
+              <span>ORIENTATION</span><strong>STANDARD</strong>
+            </button>
+            <div class="sync-cluster">
+              <label><span>BPM</span><input data-role="bpm" type="number" min="40" max="240" step="0.1" placeholder="—" aria-label="Deck B BPM" /></label>
+              <button data-role="sync" type="button" aria-label="Match Deck B tempo to Deck A">SYNC</button>
+            </div>
+            <div class="deck-readout" aria-live="polite">
+              <strong data-role="pitch-readout">+0.00</strong><span>%</span>
+              <small data-role="time-readout">00:00 / 00:00</small>
+            </div>
+          </div>
+
+          <div class="deck-worktop">
+            <div class="speed-cluster" aria-label="Deck B speed">
+              <button class="speed active" data-speed="33" type="button">33</button>
+              <button class="speed" data-speed="45" type="button">45</button>
+              <span>RPM</span>
+            </div>
+
+            <div class="platter-zone">
+              <button class="platter" data-role="platter" type="button" aria-label="Scrub Deck B">
+                <span class="platter-rotor" data-role="rotor">
+                  <span class="platter-dots" aria-hidden="true">
+                    <span class="strobe-row strobe-row-1"></span>
+                    <span class="strobe-row strobe-row-2"></span>
+                    <span class="strobe-row strobe-row-3"></span>
+                    <span class="strobe-row strobe-row-4"></span>
+                  </span>
+                  <span class="record">
+                    <span class="record-rings"></span>
+                    <span class="record-label"><b>funk <i>ψ(x,t)</i> on</b><small>DECK B</small></span>
+                  </span>
+                </span>
+                <span class="spindle"></span>
+              </button>
+              <span class="strobe-illuminator" aria-hidden="true"><i></i></span>
+              <div class="tonearm" aria-hidden="true">
+                <span class="counterweight"></span>
+                <span class="arm"></span>
+                <span class="headshell"></span>
+              </div>
+            </div>
+
+            <div class="pitch-bank">
+              <span>PITCH ADJ.</span>
+              <input data-role="pitch" type="range" min="-8" max="8" step="0.01" value="0" aria-label="Deck B pitch" />
+              <select data-role="pitch-range" aria-label="Pitch range"><option value="8">±8%</option><option value="16">±16%</option><option value="50">±50%</option></select><button data-role="pitch-reset" type="button">RESET</button>
+            </div>
+          </div>
+
+          <div class="track-strip">
+            <button class="start-button" data-role="play" type="button"><span></span>START / STOP</button>
+            <div class="track-info">
+              <div><strong data-role="title">NO RECORD LOADED</strong><span data-role="file-meta">WAV · AIFF · MP3 · FLAC</span></div>
+              <div class="wave-tools"><label>ZOOM <input data-role="zoom" type="range" min="1" max="64" value="1" aria-label="Waveform zoom"></label><button data-role="beat-mark" title="Set beat grid origin at current needle position">SET BEAT</button><label>SEC <input data-role="needle-time" type="number" min="0" step="0.001" value="0" aria-label="Needle position in seconds"></label></div><canvas data-role="waveform" height="64" aria-label="Deck B waveform"></canvas>
+              <input data-role="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Seek Deck B" />
+            </div>
+            <input data-role="file" type="file" accept="audio/*,.aiff,.aif,.flac" hidden />
+            <button class="load-button" data-role="load" type="button">LOAD<br />TRACK B</button>
+          </div>
+        </article>
+      </section>
+
+      <footer>
+        <p>OPEN A LOCAL MUSIC FOLDER. BUILD A PLAYLIST. LOAD BOTH DECKS, CUE PRIVATELY, THEN RECORD THE MASTER MIX.</p>
+        <p>INDEPENDENT INTERFACE STUDY. NOT AFFILIATED WITH OR ENDORSED BY ANY EQUIPMENT MANUFACTURER.</p>
+      </footer>
+    </main>
+
+    <div class="audio-gate" id="audioGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+      <div>
+        <span class="gate-index">00</span>
+        <h2 id="gateTitle">START THE AUDIO ENGINE</h2>
+        <p>Your music folder. Two decks. Dual output routing. One living wave system.</p>
+        <button id="gateStart" type="button">POWER ON</button>
+        <small>Your files stay inside this browser session.</small>
+      </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
