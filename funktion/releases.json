@@ -1,5 +1,5 @@
 {
-  "release": "002.1",
+  "release": "002.2",
   "products": {
     "MATR1Z 808": [
       "released CCS.001",
@@ -10,11 +10,11 @@
       "techniqs.zip"
     ],
     "DOUBLEBASS": [
-      "prototype 01",
+      "prototype 02 \u00b7 development",
       "studio.zip"
     ],
     "SYNTH MODULATORS": [
-      "prototype 01",
+      "prototype 02 \u00b7 development",
       "studio.zip"
     ]
   },
@@ -28,20 +28,20 @@
       "sha256": "b4e11b6b69f3f9046350db2a8aff942f26c9a3cb631798b016a3ae096e3fb9ff"
     },
     "matr1z/index.html": {
-      "bytes": 593135,
-      "sha256": "4431df828c12af6a6dcb453c807b111b1432459ba82806e74ff58232b39f0da1"
+      "bytes": 593284,
+      "sha256": "e2935e1506fba7447a4ab6c30265c1854e96cf917b78cd899f10300f7303f323"
     },
     "mixer.webp": {
       "bytes": 47048,
       "sha256": "31b00b6e8985c10e1b6fc6b8493893eed4c6a89f9be16bdb7ac7c5bc38ff4876"
     },
     "studio.css": {
-      "bytes": 4687,
-      "sha256": "1daa4c437aad14abc3f7b91c9946dfa0e558394917d265ba88e828be2c4934e7"
+      "bytes": 6123,
+      "sha256": "2a6c972d9820004df856d20ff8e04a5e511da9b1531d9d37b460b6d40e0d9d0a"
     },
     "studio.js": {
-      "bytes": 5641,
-      "sha256": "bb8979267982dce03c314be50eec9f3e88cabf23708a9880b47e41150a12ab60"
+      "bytes": 7990,
+      "sha256": "3f298078c435c8b0b38ac31b059971835fb7eca068010149f9aae1e7f6c77771"
     },
     "techniqs/app.js": {
       "bytes": 50798,
@@ -60,8 +60,8 @@
       "sha256": "18894621ff68c30e00c105d9c2663a39ffd4a05db6fab8321d2fe722504b75d4"
     },
     "studio.zip": {
-      "bytes": 189854,
-      "sha256": "5dbc1f2aedb737ff2481c07329312f4dc3d091ac3b111771134bfdf52f7d27c3"
+      "bytes": 191317,
+      "sha256": "a1ac7252bc3a9326fcb5cafbc0e4a7095172944849f2f7d5ef267f35c7bcdb9c"
     }
   }
 }

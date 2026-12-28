@@ -1552,6 +1552,10 @@ async function audioReady(){
   compressor=ctx.createDynamicsCompressor();
   compressor.threshold.value=-6;compressor.knee.value=15;compressor.ratio.value=4;compressor.attack.value=.002;compressor.release.value=.11;
   master.connect(compressor);compressor.connect(ctx.destination);
+  if(window.parent!==window){
+   const scope=ctx.createAnalyser();scope.fftSize=2048;
+   compressor.connect(scope);window.funktionMonitor=scope;
+  }
   // Prime Web Audio on iOS/iPadOS/macOS Safari with a 1-sample silent buffer inside the user gesture
   try{const b=ctx.createBuffer(1,1,ctx.sampleRate);const s=ctx.createBufferSource();s.buffer=b;s.connect(ctx.destination);s.start(0)}catch(_){}
  }
